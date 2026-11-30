@@ -1,105 +1,323 @@
-# GeoDesk — Frontend (SIH26013)
+# 🗺️ GeoHarmonize
+### Multi-Source Geospatial Data Integration & Harmonization for Urban Land Records
 
-Frontend dashboard for **SIH26013: Automated Integration and Intelligent
-Harmonization of Multi-source Geospatial Data for Urban Land Record
-Management**.
+**GeoHarmonize** is a geospatial data integration platform developed to address inconsistencies across multiple sources of urban land records through standardized data processing, spatial conflict detection, and interactive GIS-based visualization.
 
-This is your (Bavadharani's) part of the team project: the web dashboard
-that will eventually sit on top of the backend + GIS harmonization
-pipeline your teammates are building.
+The platform aims to bring fragmented cadastral, survey, and municipal land records into a unified framework, making discrepancies easier to identify, review, and manage.
 
-## What's in here
+Developed for **Smart India Hackathon 2026 – SIH26013**.
 
-- **React 18 + Vite** — fast dev server, simple build
-- **React Router** — page navigation
-- **Tailwind CSS** — styling, using a custom "surveyor's ledger" theme
-  (navy ink, brass/gold "seal" accents for verified data, teal for
-  harmonized status, contour-line texture)
-- **react-leaflet** — interactive map showing land parcels
-- **recharts** — charts on the overview dashboard
+---
 
-## Pages
+## 🌍 Problem Statement
 
-| Route         | What it shows                                              |
-|---------------|-------------------------------------------------------------|
-| `/`           | Overview — key stats, map preview, conflict chart, activity feed |
-| `/map`        | Full map explorer with status filters                      |
-| `/sources`    | Connected data sources table + a drag-and-drop upload zone  |
-| `/records`    | Searchable table of harmonized land parcels                 |
-| `/conflicts`  | List of parcels where sources disagree, with review actions |
+Urban land records are often maintained across multiple independent sources, resulting in:
 
-## Running it locally
+- Inconsistent land parcel boundaries and geometries.
+- Differences in recorded land area and property attributes.
+- Duplicate or conflicting parcel identifiers.
+- Fragmented data formats and representations.
+- Difficulty identifying and resolving discrepancies across datasets.
+
+GeoHarmonize addresses these challenges through a structured geospatial data pipeline that standardizes incoming records and identifies inconsistencies for further review.
+
+## 🎯 Project Objectives
+
+- **Data Integration:** Consolidate land records from cadastral, survey, and municipal sources.
+- **Data Standardization:** Transform heterogeneous records into a consistent schema.
+- **Geospatial Harmonization:** Normalize spatial representations and parcel attributes.
+- **Conflict Detection:** Identify discrepancies such as area mismatches, geometry overlaps, attribute mismatches, and duplicate identifiers.
+- **GIS Visualization:** Present harmonized records and detected conflicts through an interactive dashboard.
+- **Human-Assisted Verification:** Enable users to inspect and review flagged records.
+
+## ✨ Key Features
+
+### 1. Multi-Source Data Integration
+- Supports multiple land-record data sources.
+- Processes heterogeneous datasets through an ETL workflow.
+- Maps source-specific attributes into a unified parcel schema.
+
+### 2. Geospatial Data Standardization
+- Standardizes parcel attributes and land classifications.
+- Converts spatial geometries into a consistent representation.
+- Uses Well-Known Text (WKT) for geometry exchange.
+- Maintains source information and data confidence.
+
+### 3. Intelligent Conflict Detection
+Identifies different categories of inconsistencies:
+
+| Conflict Type | Description |
+|---|---|
+| Area Mismatch | Differences in recorded parcel areas |
+| Geometry Overlap | Overlapping spatial boundaries |
+| Attribute Mismatch | Conflicting parcel information |
+| Duplicate ID | Repeated parcel identifiers |
+
+Conflicts are categorized by severity to support systematic review.
+
+### 4. Interactive GIS Dashboard
+- Geographic visualization of land parcels.
+- Map-based exploration of parcel records.
+- Status-based filtering and visualization.
+- Dashboard summaries and analytical charts.
+
+### 5. Parcel Management & Verification
+- Searchable land-record tables.
+- Parcel status tracking.
+- Conflict inspection and review actions.
+- Structured representation of harmonized records.
+
+## 🏗️ System Architecture
+
+GeoHarmonize follows a modular architecture that separates data ingestion, backend processing, conflict detection, and visualization.
+
+```text
+       Multiple Data Sources
+    ┌─────────┬─────────┬─────────┐
+    │Cadastral│ Survey  │Municipal│
+    └────┬────┴────┬────┴────┬────┘
+         └─────────┼─────────┘
+                   |
+                   v
+          Geospatial ETL Pipeline
+                   |
+                   v
+          Data Standardization
+                   |
+                   v
+          Backend API Services
+                   |
+          ┌────────┴────────┐
+          |                 |
+          v                 v
+    Spatial Database   Conflict Detection
+          |                 |
+          └────────┬────────┘
+                   |
+                   v
+          Harmonized Records
+                   |
+                   v
+          Interactive GIS Dashboard
+                   |
+                   v
+          Visualization & Review
+```
+
+## 🔬 Data Processing Workflow
+
+The platform organizes geospatial processing into the following stages:
+
+1. **Data Ingestion:** Collect land-record datasets from different sources.
+2. **Preprocessing:** Inspect and prepare incoming records.
+3. **Normalization:** Standardize attributes, classifications, and geometries.
+4. **Schema Validation:** Validate records against the shared parcel data structure.
+5. **Conflict Analysis:** Identify discrepancies between corresponding records.
+6. **Data Harmonization:** Organize standardized records and conflict information.
+7. **Visualization:** Present parcel information and detected inconsistencies for review.
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React 18, JavaScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Mapping | Leaflet, React Leaflet |
+| Data Visualization | Recharts |
+| Backend | Python, FastAPI |
+| Data Processing | Pandas, GeoPandas |
+| Database Integration | SQLAlchemy, GeoAlchemy2 |
+| Spatial Database | PostgreSQL, PostGIS |
+| Validation | Pydantic |
+| Testing | Pytest |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+## 📁 Repository Structure
+
+```text
+GeoHarmonize/
+│
+├── .github/
+│   └── workflows/
+│
+├── conflict_detection_sih26013/
+│   └── conflict_detection/
+│
+├── demo_data/
+├── raw_data/
+├── standardized_data/
+│
+├── etl/
+├── src/
+├── tests/
+│
+├── main.py
+├── models.py
+├── schemas.py
+├── database.py
+├── parcels.py
+├── conflicts.py
+├── verification.py
+│
+├── generate_demo_data.py
+├── generate_raw_demo_data.py
+├── process_demo_data.py
+│
+├── API_CONTRACT.md
+├── INTEGRATION.md
+├── requirements.txt
+├── package.json
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- PostgreSQL with PostGIS (for spatial database integration)
+- Docker and Docker Compose (for containerized database setup)
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/geethaa11/GeoHarmonize.git
+cd GeoHarmonize
+```
+
+### 2. Set Up the Python Environment
+
+Create a virtual environment:
+
+```bash
+py -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file using the provided example:
+
+```bash
+copy .env.example .env
+```
+
+Configure the required database connection details and environment-specific settings.
+
+### 4. Start the Database
+
+If using Docker Compose:
+
+```bash
+docker-compose up -d
+```
+
+### 5. Run the Backend
+
+From the repository root:
+
+```bash
+py -m uvicorn main:app --reload
+```
+
+### 6. Run the Frontend
+
+Install frontend dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Then open the URL Vite prints (usually `http://localhost:5173`).
+Open the local URL provided by Vite, typically:
 
-To build for production:
+```text
+http://localhost:5173
+```
+
+### 7. Build for Production
 
 ```bash
 npm run build
+```
+
+To preview the production build:
+
+```bash
 npm run preview
 ```
 
-## Important: this currently uses MOCK DATA
+## 📡 API & Integration
 
-All the data on these pages comes from `src/data/mockData.js`. There is
-no backend connected yet. When your teammates' API is ready:
+The project defines a shared API contract to coordinate communication between the data-processing, backend, conflict-detection, and frontend modules.
 
-1. Open `src/data/mockData.js`.
-2. Replace the exported constants with `fetch()` calls to the real API
-   (or create a small `src/api/` folder with functions like
-   `getDataSources()`, `getLandRecords()`, etc., and call those from the
-   pages instead of importing the mock arrays directly).
-3. The component code in `src/pages/` and `src/components/` shouldn't
-   need to change much — they just expect the same shape of data
-   (see the objects in `mockData.js` for the exact fields each page
-   expects, e.g. a parcel needs `id`, `village`, `surveyNo`, `owner`,
-   `status`, `lat`, `lng`, etc.).
+The API contract covers:
 
-## Pushing this to your team's repository
+- Parcel ingestion and retrieval.
+- Individual parcel lookup.
+- Conflict retrieval.
+- Conflict detail lookup.
+- Standardized parcel and conflict schemas.
 
-Since you're extracting this from a zip:
+For detailed specifications, refer to:
 
-```bash
-# from inside the extracted folder
-git init                                   # only if this repo isn't already a git repo
-git remote add origin <your-team-repo-url> # skip if remote already exists
-git add .
-git commit -m "Add frontend dashboard for SIH26013"
-git branch -M main                         # or whatever branch your team uses
-git push -u origin main
-```
+- [API Contract](API_CONTRACT.md)
+- [Integration Guide](INTEGRATION.md)
 
-If your team already has a repo with other people's code in it, it's
-usually safer to:
+## 🧪 Testing
+
+The repository includes a test suite for validating project components.
+
+Run the tests using:
 
 ```bash
-git clone <your-team-repo-url>
-# copy the contents of this extracted folder into the cloned repo
-# (merge carefully if there's already a frontend folder)
-cd <cloned-repo-folder>
-git checkout -b frontend-dashboard
-git add .
-git commit -m "Add frontend dashboard for SIH26013"
-git push -u origin frontend-dashboard
-# then open a pull request into main
+pytest
 ```
 
-Ask your teammates which of these two flows matches how your repo is
-set up before pushing.
+## 👥 Team
 
-## Project structure
+**Team WHAT IF?**
 
-```
-src/
-  components/     Reusable UI pieces (Sidebar, Topbar, ParcelMap, StatCard, StatusBadge)
-  pages/          One file per route (Overview, MapExplorer, DataSources, LandRecords, Conflicts)
-  data/           mockData.js — swap this for real API calls later
-  App.jsx         Routes
-  main.jsx        App entry point
-  index.css       Tailwind + global styles
-```
+- **Team ID:** TQ-1787301581589
+- **Problem Statement ID:** SIH26013
+- **Event:** Smart India Hackathon 2026
+
+Developed collaboratively through modular development, integration, and testing of the project's geospatial processing and visualization components.
+
+## 📌 Project Status
+
+GeoHarmonize is a collaborative development project involving multiple independently developed components and repositories.
+
+The project focuses on integrating geospatial data processing, backend services, conflict detection, and GIS-based visualization into a unified system.
+
+Some components and integrations may be under active development. Refer to the API contract and integration documentation for the current module specifications.
+
+---
+
+<p align="center">
+  <b>GeoHarmonize 🗺️</b>
+  <br/>
+  <i>Bringing fragmented land records together through geospatial intelligence.</i>
+</p>
