@@ -2,50 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body, #root {
-  height: 100%;
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
-  @apply bg-paper text-ink font-body antialiased;
+  @apply bg-paper text-ink font-body antialiased selection:bg-contour/15 selection:text-ink-900;
 }
 
-/* Cadastral seal marker used for verified / harmonized status */
-.seal-mark {
-  position: relative;
-}
-.seal-mark::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border: 1.5px dashed theme('colors.seal.DEFAULT');
-  border-radius: 9999px;
-  opacity: 0.5;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Leaflet container needs explicit height */
+/* Leaflet container styling & crisp controls */
 .leaflet-container {
   height: 100%;
   width: 100%;
-  font-family: 'IBM Plex Sans', sans-serif;
-  background: #E9EBE4;
+  font-family: "IBM Plex Sans", sans-serif;
+  background: #e8e9e1;
+  z-index: 0;
+}
+
+.basemap-muted {
+  filter: grayscale(42%) contrast(0.94) brightness(1.03);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 6px;
+  border: 1px solid rgba(16, 27, 45, 0.14);
+  box-shadow: 0 8px 20px -6px rgba(16, 27, 45, 0.16);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-thumb {
-  background: theme('colors.ink.600');
+  background: rgba(38, 56, 90, 0.28);
   border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 56, 90, 0.45);
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* Visible keyboard focus */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid theme('colors.contour.DEFAULT');
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2E6F6F;
   outline-offset: 2px;
 }
 
