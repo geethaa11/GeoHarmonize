@@ -6,24 +6,36 @@ export default {
       colors: {
         ink: {
           DEFAULT: "#101B2D",
+          900: "#0B1320",
           800: "#14213D",
           700: "#1B2A45",
-          600: "#26385A"
+          600: "#26385A",
+          500: "#475569"
         },
         paper: {
-          DEFAULT: "#F4F5F1",
-          dim: "#E9EBE4"
+          DEFAULT: "#F5F5F0",
+          card: "#FFFFFF",
+          subtle: "#FAFAF7",
+          dim: "#E8E9E1"
         },
         seal: {
           DEFAULT: "#B08D3E",
-          light: "#D9B876",
+          light: "#D4B46A",
           dark: "#8A6C2D"
         },
         contour: {
-          DEFAULT: "#3E7C7C",
-          light: "#6FA8A8"
+          DEFAULT: "#2E6F6F",
+          light: "#4D8B8B",
+          dark: "#1E5252"
         },
-        alert: "#B5533C"
+        amberwarn: {
+          DEFAULT: "#B45309",
+          light: "#D97706"
+        },
+        alert: {
+          DEFAULT: "#B54834",
+          dark: "#923524"
+        }
       },
       fontFamily: {
         display: ["Space Grotesk", "sans-serif"],
@@ -31,9 +43,10 @@ export default {
         mono: ["IBM Plex Mono", "monospace"]
       },
       backgroundImage: {
-        contours: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23101B2D' stroke-opacity='0.04' stroke-width='1'%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='55'/%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='105'/%3E%3C/g%3E%3C/svg%3E\")"
+        contours:
+          "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23101B2D' stroke-opacity='0.035' stroke-width='1'%3E%3Ccircle cx='120' cy='120' r='36'/%3E%3Ccircle cx='120' cy='120' r='66'/%3E%3Ccircle cx='120' cy='120' r='96'/%3E%3Ccircle cx='120' cy='120' r='126'/%3E%3C/g%3E%3C/svg%3E\")"
       }
-    },
+    }
   },
-  plugins: [],
-}
+  plugins: []
+};
